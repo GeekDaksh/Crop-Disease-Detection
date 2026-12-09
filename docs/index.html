@@ -174,9 +174,6 @@ summary{cursor:pointer;font-weight:700;color:var(--spray)}
 
 
 /* ---------- ask: the crop assistant ---------- */
-.ask{background:#E7EEE4}
-.chatwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
-.chat{background:#fff;border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;height:min(640px,78svh);overflow:hidden}
 .chatbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
 .chatbar b{font:700 17px/1 var(--display)}
 .langs{display:flex;background:#EEF1EC;border-radius:999px;padding:3px}
@@ -208,14 +205,29 @@ summary{cursor:pointer;font-weight:700;color:var(--spray)}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(200,60,40,.12)}}
 .ctx{margin:0;padding:10px 18px;font-size:13px;color:var(--stem);border-top:1px dashed var(--line);display:none}
 .ctx.on{display:block}
-.side{display:grid;gap:14px}
-.side div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
-.side h3{font:700 17px/1.2 var(--display);margin:0 0 6px}
-.side p,.side li{margin:0;color:var(--stem);font-size:14.5px}
-.side ul{margin:6px 0 0;padding-left:18px}
+/* chat widget: launcher bottom-right, panel opens above it */
+.fab{all:unset;position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--spray);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 3px #fff,0 10px 28px rgba(16,32,26,.28);transition:transform .2s,background .2s}
+.fab:hover{background:var(--spray-deep);transform:translateY(-2px)}
+.fab:focus-visible{outline:3px solid var(--blight);outline-offset:3px}
+.fab .ic-close{display:none}.fab[aria-expanded="true"] .ic-open{display:none}.fab[aria-expanded="true"] .ic-close{display:block}
+.fab .dot{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;background:var(--blight);border:2px solid #fff}
+.fab[aria-expanded="true"] .dot,.fab.seen .dot{display:none}
+.teaser{position:fixed;right:96px;bottom:34px;z-index:59;background:#fff;border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:14.5px;box-shadow:0 8px 24px rgba(16,32,26,.14);max-width:230px;cursor:pointer}
+.teaser[hidden],.chips[hidden]{display:none}
+.chat{position:fixed;right:22px;bottom:98px;z-index:60;width:min(390px,calc(100vw - 32px));height:min(640px,calc(100svh - 130px));background:#fff;border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(16,32,26,.25);transform-origin:bottom right;transition:opacity .18s,transform .18s}
+.chat[hidden]{display:flex;visibility:hidden;opacity:0;transform:translateY(10px) scale(.97);pointer-events:none}
+.chatbar .x{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.chatbar .x:hover{background:#EEF1EC}.chatbar .x:focus-visible{outline:3px solid var(--spray)}
+.chatbar .right{display:flex;align-items:center;gap:6px}
+.about{border-bottom:1px solid var(--line);font-size:14px;color:var(--stem)}
+.about summary{cursor:pointer;padding:9px 18px;font-weight:700;color:var(--spray-deep);list-style:none}
+.about summary::-webkit-details-marker{display:none}
+.about summary:focus-visible{outline:2px solid var(--spray);outline-offset:-2px}
+.about .in{padding:0 18px 12px;display:grid;gap:8px;max-height:38svh;overflow:auto}
+.about h3{font:700 14.5px/1.2 var(--body);color:var(--ink);margin:4px 0 2px}.about p{margin:0}.about ul{margin:2px 0 0;padding-left:18px}
+@media (max-width:560px){.chat{inset:0;width:auto;height:100svh;border-radius:0;border:0}.fab[aria-expanded="true"]{display:none}.teaser{right:92px;bottom:30px}.msg{max-width:92%}}
 .askbtn{margin-top:16px;display:inline-flex;gap:8px;align-items:center;background:var(--spray);color:#fff;border:0;border-radius:999px;padding:12px 16px;font:700 15px/1 var(--body);cursor:pointer}
 .askbtn:hover{background:var(--spray-deep)}
-@media (max-width:900px){.chatwrap{grid-template-columns:minmax(0,1fr)}.chat{height:72svh}.msg{max-width:92%}}
 
 /* ---------- footer ---------- */
 footer{background:var(--spray);color:#fff;padding:70px 0 40px}
@@ -232,7 +244,6 @@ footer{background:var(--spray);color:#fff;padding:70px 0 40px}
   <a class="brand" href="#top">FarmAID</a>
   <ul>
     <li class="keep"><a href="#diagnose">Diagnose</a></li>
-    <li class="keep"><a href="#ask">Ask</a></li>
     <li><a href="#conditions">Conditions</a></li>
     <li><a href="#how">How it decides</a></li>
     <li><a href="#limits">Limits</a></li>
@@ -292,36 +303,6 @@ footer{background:var(--spray);color:#fff;padding:70px 0 40px}
   </div>
 </section>
 
-
-<section class="ask" id="ask" aria-labelledby="ak">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="ak">Ask<br><em>FarmAID</em></h2>
-      <p>A crop assistant in English and Hindi, by text or voice. It knows your latest diagnosis and the team's advice table, and it only talks about crops and farming.</p>
-    </div>
-    <div class="chatwrap">
-      <div class="chat" role="region" aria-label="FarmAID crop assistant">
-        <div class="chatbar"><b data-t="title">Crop assistant</b>
-          <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिंदी</button></div>
-        </div>
-        <div class="msgs" id="msgs" aria-live="polite"></div>
-        <div class="chips" id="chips"></div>
-        <p class="ctx" id="ctx"></p>
-        <form class="composer" id="composer">
-          <label for="q" class="sr" style="position:absolute;left:-9999px">Your question</label>
-          <textarea id="q" rows="1" maxlength="600" placeholder="Ask about your crop…"></textarea>
-          <button type="button" class="iconbtn mic" id="mic" aria-label="Speak your question" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10201A" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-          <button type="submit" class="iconbtn send" id="send" aria-label="Send" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </form>
-      </div>
-      <aside class="side">
-        <div><h3 data-t="canH">What it can help with</h3><ul data-t="canL"></ul></div>
-        <div><h3 data-t="cantH">What it won't do</h3><p data-t="cantP"></p></div>
-        <div><h3 data-t="privH">Your privacy</h3><p data-t="privP"></p></div>
-      </aside>
-    </div>
-  </div>
-</section>
 
 <section id="conditions" aria-labelledby="cd">
   <div class="wrap">
@@ -383,6 +364,37 @@ footer{background:var(--spray);color:#fff;padding:70px 0 40px}
     </nav>
   </div>
 </footer>
+
+<div class="teaser" id="teaser" hidden>Questions about your crop? Ask me.</div>
+<button type="button" class="fab" id="fab" aria-expanded="false" aria-controls="chat" aria-label="Open the crop assistant">
+  <svg class="ic-open" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 14c0-3 2-5 6-5 0 3-2 5-6 5zM9 14l3-3"/></svg>
+  <svg class="ic-close" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  <span class="dot" aria-hidden="true"></span>
+</button>
+<div class="chat" id="chat" role="dialog" aria-label="FarmAID crop assistant" hidden>
+  <div class="chatbar"><b data-t="title">Crop assistant</b>
+    <div class="right">
+      <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिंदी</button></div>
+      <button type="button" class="x" id="chatClose" aria-label="Close the crop assistant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10201A" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <details class="about"><summary data-t="aboutS">What it can do · privacy</summary>
+    <div class="in">
+      <div><h3 data-t="canH"></h3><ul data-t="canL"></ul></div>
+      <div><h3 data-t="cantH"></h3><p data-t="cantP"></p></div>
+      <div><h3 data-t="privH"></h3><p data-t="privP"></p></div>
+    </div>
+  </details>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <p class="ctx" id="ctx"></p>
+  <form class="composer" id="composer">
+    <label for="q" class="sr" style="position:absolute;left:-9999px">Your question</label>
+    <textarea id="q" rows="1" maxlength="600" placeholder="Ask about your crop…"></textarea>
+    <button type="button" class="iconbtn mic" id="mic" aria-label="Speak your question" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10201A" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button type="submit" class="iconbtn send" id="send" aria-label="Send" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+</div>
 
 <script>
 const API = (window.FARMAID_API || document.documentElement.dataset.api).replace(/\/$/, '');
@@ -453,7 +465,7 @@ function render(j, truth) {
   showCtx();
   $('askThis').addEventListener('click', () => {
     const q = UI[lang].askAbout(split(t.id).crop, t.healthy ? UI[lang].healthy : split(t.id).cond);
-    document.getElementById('ask').scrollIntoView({behavior: 'smooth'}); setTimeout(() => send(q), 450);
+    openChat(); setTimeout(() => send(q), 250);
   });
   requestAnimationFrame(() => result.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%'));
 }
@@ -512,16 +524,16 @@ function showResult() { if (window.innerWidth < 900) result.scrollIntoView({beha
 let lastDiagnosis = null, lang = 'en', busy = false;
 const chatHistory = [];
 const UI = {
-  en: {title: 'Crop assistant', ph: 'Ask about your crop…', hello: 'Namaste! Ask me anything about your crops: diseases, pests, fertiliser, water, seeds, harvest or selling. Run a leaf diagnosis above and I can explain it.',
+  en: {title: 'Crop assistant', ph: 'Ask about your crop…', hello: 'Namaste! Ask me anything about your crops: diseases, pests, fertiliser, water, seeds, harvest or selling. Run a leaf diagnosis on this page and I can explain it.',
        chips: ['How do I stop yellow rust in wheat?', 'Safe way to spray pesticide?', 'How do I get my soil tested?'],
-       canH: 'What it can help with', canL: ['Crop diseases, pests and weeds', 'Fertiliser, soil, water and seeds', 'Sowing, harvest and storage', 'Farmer schemes, insurance and selling', 'Explaining your FarmAID diagnosis'],
+       aboutS: 'What it can do · privacy', canH: 'What it can help with', canL: ['Crop diseases, pests and weeds', 'Fertiliser, soil, water and seeds', 'Sowing, harvest and storage', 'Farmer schemes, insurance and selling', 'Explaining your FarmAID diagnosis'],
        cantH: "What it won't do", cantP: "Anything outside crops and farming, live prices or weather, exact pesticide doses (follow the label, or ask your KVK), or livestock and human health.",
        privH: 'Your privacy', privP: "Questions are sent to Google's Gemini to write the answer. Don't type your name, phone number or other personal details.",
        ctx: (c, k, p) => `Using your diagnosis: ${c}, ${k} (${p})`, askAbout: (c, k) => `My ${c.toLowerCase()} leaf was diagnosed as ${k}. What should I do now?`, healthy: 'healthy',
        listen: 'Listen', stop: 'Stop', copy: 'Copy', err: 'Could not reach the assistant. Check your connection and try again.', listening: 'Listening… speak now', nomic: 'Voice input is not available in this browser.'},
-  hi: {title: 'फसल सहायक', ph: 'अपनी फसल के बारे में पूछें…', hello: 'नमस्ते! अपनी फसल के बारे में कुछ भी पूछें: रोग, कीट, खाद, पानी, बीज, कटाई या बिक्री। ऊपर पत्ती की जाँच करें, मैं उसका मतलब समझा सकता हूँ।',
+  hi: {title: 'फसल सहायक', ph: 'अपनी फसल के बारे में पूछें…', hello: 'नमस्ते! अपनी फसल के बारे में कुछ भी पूछें: रोग, कीट, खाद, पानी, बीज, कटाई या बिक्री। इस पेज पर पत्ती की जाँच करें, मैं उसका मतलब समझा सकता हूँ।',
        chips: ['गेहूं में पीला रतुआ कैसे रोकें?', 'कीटनाशक सुरक्षित तरीके से कैसे छिड़कें?', 'मिट्टी की जाँच कहाँ करवाएं?'],
-       canH: 'यह किसमें मदद करता है', canL: ['फसल रोग, कीट और खरपतवार', 'खाद, मिट्टी, पानी और बीज', 'बुवाई, कटाई और भंडारण', 'किसान योजनाएँ, बीमा और बिक्री', 'आपकी FarmAID जाँच का मतलब'],
+       aboutS: 'यह क्या कर सकता है · निजता', canH: 'यह किसमें मदद करता है', canL: ['फसल रोग, कीट और खरपतवार', 'खाद, मिट्टी, पानी और बीज', 'बुवाई, कटाई और भंडारण', 'किसान योजनाएँ, बीमा और बिक्री', 'आपकी FarmAID जाँच का मतलब'],
        cantH: 'यह क्या नहीं करता', cantP: 'फसल और खेती के बाहर के सवाल, आज का भाव या मौसम, कीटनाशक की सटीक मात्रा (लेबल देखें या KVK से पूछें), पशुपालन या इंसानों की सेहत।',
        privH: 'आपकी निजता', privP: 'जवाब लिखने के लिए सवाल Google Gemini को भेजे जाते हैं। अपना नाम, फ़ोन नंबर या निजी जानकारी न लिखें।',
        ctx: (c, k, p) => `आपकी जाँच का उपयोग: ${c}, ${k} (${p})`, askAbout: (c, k) => `मेरी ${c} की पत्ती में ${k} पाया गया। अब मुझे क्या करना चाहिए?`, healthy: 'स्वस्थ',
@@ -600,6 +612,25 @@ if (SR) {
   mic.addEventListener('click', () => { if (mic.classList.contains('on')) { rec.stop(); return; }
     q.value = ''; q.placeholder = UI[lang].listening; mic.classList.add('on'); try { rec.start(); } catch (_) { mic.classList.remove('on'); } });
 }
+/* open / close the widget */
+const fab = $('fab'), chat = $('chat'), teaser = $('teaser');
+function openChat() {
+  chat.hidden = false; fab.setAttribute('aria-expanded', 'true'); fab.setAttribute('aria-label', 'Close the crop assistant');
+  fab.classList.add('seen'); teaser.hidden = true; try { localStorage.setItem('fa_chat_seen', '1'); } catch (_) {}
+  setTimeout(() => q.focus(), 60);
+}
+function closeChat() {
+  chat.hidden = true; fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-label', 'Open the crop assistant');
+  if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel(); fab.focus();
+}
+fab.addEventListener('click', () => chat.hidden ? openChat() : closeChat());
+$('chatClose').addEventListener('click', closeChat);
+teaser.addEventListener('click', openChat);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !chat.hidden) closeChat(); });
+let seen = false; try { seen = localStorage.getItem('fa_chat_seen') === '1'; } catch (_) {}
+if (seen) fab.classList.add('seen');
+else setTimeout(() => { if (chat.hidden) { teaser.hidden = false; setTimeout(() => teaser.hidden = true, 9000); } }, 5000);
+
 setLang('en'); bubble('bot', UI.en.hello);
 </script>
 </body>
