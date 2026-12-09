@@ -172,6 +172,51 @@ summary{cursor:pointer;font-weight:700;color:var(--spray)}
 .limits p{margin:0;color:var(--stem)}
 @media (max-width:760px){.limits{grid-template-columns:minmax(0,1fr)}}
 
+
+/* ---------- ask: the crop assistant ---------- */
+.ask{background:#E7EEE4}
+.chatwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.chat{background:#fff;border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;height:min(640px,78svh);overflow:hidden}
+.chatbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chatbar b{font:700 17px/1 var(--display)}
+.langs{display:flex;background:#EEF1EC;border-radius:999px;padding:3px}
+.langs button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;font:700 13px/1 var(--body)}
+.langs button[aria-pressed="true"]{background:var(--spray);color:#fff}
+.langs button:focus-visible{outline:3px solid var(--blight)}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:12px 14px;border-radius:16px;font-size:16px;line-height:1.5}
+.msg.me{align-self:flex-end;background:var(--spray);color:#fff;border-bottom-right-radius:5px}
+.msg.bot{align-self:flex-start;background:#F1F4EF;border-bottom-left-radius:5px}
+.msg.bot.refused{background:#FFF7DB}
+.msg.bot ul{margin:6px 0 0;padding-left:20px}.msg.bot p{margin:0 0 6px}.msg.bot p:last-child{margin:0}
+.msg .tools{display:flex;gap:10px;margin-top:8px}
+.msg .tools button{all:unset;cursor:pointer;font:700 12px/1 var(--body);color:var(--spray)}
+.msg .tools button:focus-visible{outline:2px solid var(--spray)}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--stem);margin-right:4px;animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 12px}
+.chips button{all:unset;cursor:pointer;font-size:14px;padding:8px 12px;border-radius:999px;background:#EEF3FC;color:var(--spray-deep)}
+.chips button:focus-visible{outline:3px solid var(--spray)}
+.composer{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid var(--line)}
+.composer textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:16px/1.4 var(--body);max-height:130px;min-height:48px;color:var(--ink)}
+.composer textarea:focus{outline:2px solid var(--spray);border-color:transparent}
+.iconbtn{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}
+.iconbtn:focus-visible{outline:3px solid var(--blight)}
+.send{background:var(--spray)}.send[disabled]{opacity:.45;cursor:default}
+.mic{background:#EEF1EC}.mic.on{background:#FCE4E1;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(200,60,40,.12)}}
+.ctx{margin:0;padding:10px 18px;font-size:13px;color:var(--stem);border-top:1px dashed var(--line);display:none}
+.ctx.on{display:block}
+.side{display:grid;gap:14px}
+.side div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.side h3{font:700 17px/1.2 var(--display);margin:0 0 6px}
+.side p,.side li{margin:0;color:var(--stem);font-size:14.5px}
+.side ul{margin:6px 0 0;padding-left:18px}
+.askbtn{margin-top:16px;display:inline-flex;gap:8px;align-items:center;background:var(--spray);color:#fff;border:0;border-radius:999px;padding:12px 16px;font:700 15px/1 var(--body);cursor:pointer}
+.askbtn:hover{background:var(--spray-deep)}
+@media (max-width:900px){.chatwrap{grid-template-columns:minmax(0,1fr)}.chat{height:72svh}.msg{max-width:92%}}
+
 /* ---------- footer ---------- */
 footer{background:var(--spray);color:#fff;padding:70px 0 40px}
 .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end}
@@ -187,6 +232,7 @@ footer{background:var(--spray);color:#fff;padding:70px 0 40px}
   <a class="brand" href="#top">FarmAID</a>
   <ul>
     <li class="keep"><a href="#diagnose">Diagnose</a></li>
+    <li class="keep"><a href="#ask">Ask</a></li>
     <li><a href="#conditions">Conditions</a></li>
     <li><a href="#how">How it decides</a></li>
     <li><a href="#limits">Limits</a></li>
@@ -242,6 +288,37 @@ footer{background:var(--spray);color:#fff;padding:70px 0 40px}
       <article class="label" id="result" aria-live="polite">
         <div class="empty">The diagnosis appears here.<br>No photo handy? Pick any leaf in the gallery below.</div>
       </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="ask" id="ask" aria-labelledby="ak">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="ak">Ask<br><em>FarmAID</em></h2>
+      <p>A crop assistant in English and Hindi, by text or voice. It knows your latest diagnosis and the team's advice table, and it only talks about crops and farming.</p>
+    </div>
+    <div class="chatwrap">
+      <div class="chat" role="region" aria-label="FarmAID crop assistant">
+        <div class="chatbar"><b data-t="title">Crop assistant</b>
+          <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="hi" aria-pressed="false">हिंदी</button></div>
+        </div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <p class="ctx" id="ctx"></p>
+        <form class="composer" id="composer">
+          <label for="q" class="sr" style="position:absolute;left:-9999px">Your question</label>
+          <textarea id="q" rows="1" maxlength="600" placeholder="Ask about your crop…"></textarea>
+          <button type="button" class="iconbtn mic" id="mic" aria-label="Speak your question" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10201A" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button type="submit" class="iconbtn send" id="send" aria-label="Send" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+      <aside class="side">
+        <div><h3 data-t="canH">What it can help with</h3><ul data-t="canL"></ul></div>
+        <div><h3 data-t="cantH">What it won't do</h3><p data-t="cantP"></p></div>
+        <div><h3 data-t="privH">Your privacy</h3><p data-t="privP"></p></div>
+      </aside>
     </div>
   </div>
 </section>
@@ -369,8 +446,15 @@ function render(j, truth) {
       <div><h4>What to do</h4><p>${esc(a.solution)}</p></div>
       ${d ? `<details><summary>More detail</summary><div class="advice" style="border:0;padding-top:12px;margin-top:0"><div><h4>Symptoms</h4><p>${esc(d.symptom)}</p></div><div><h4>Treatment</h4><p>${esc(d.solution)}</p></div></div></details>` : ''}
     </div>
+    <button type="button" class="askbtn" id="askThis">Ask about this result</button>
     <p class="meta">${j.input.width} × ${j.input.height} px ${esc(j.input.format)} · answered in ${j.ms} ms · advice from the team's FarmAID table, not a substitute for an agronomist</p>`;
   result.innerHTML = html;
+  lastDiagnosis = {top: j.top.map(x => ({crop: split(x.id).crop, condition: split(x.id).cond, probability: x.probability}))};
+  showCtx();
+  $('askThis').addEventListener('click', () => {
+    const q = UI[lang].askAbout(split(t.id).crop, t.healthy ? UI[lang].healthy : split(t.id).cond);
+    document.getElementById('ask').scrollIntoView({behavior: 'smooth'}); setTimeout(() => send(q), 450);
+  });
   requestAnimationFrame(() => result.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%'));
 }
 
@@ -423,6 +507,100 @@ $('gallery').addEventListener('click', async ev => {
   stop(); drop.classList.remove('busy'); render(j, c); showResult();
 });
 function showResult() { if (window.innerWidth < 900) result.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+
+/* ---------- the crop assistant ---------- */
+let lastDiagnosis = null, lang = 'en', busy = false;
+const chatHistory = [];
+const UI = {
+  en: {title: 'Crop assistant', ph: 'Ask about your crop…', hello: 'Namaste! Ask me anything about your crops: diseases, pests, fertiliser, water, seeds, harvest or selling. Run a leaf diagnosis above and I can explain it.',
+       chips: ['How do I stop yellow rust in wheat?', 'Safe way to spray pesticide?', 'How do I get my soil tested?'],
+       canH: 'What it can help with', canL: ['Crop diseases, pests and weeds', 'Fertiliser, soil, water and seeds', 'Sowing, harvest and storage', 'Farmer schemes, insurance and selling', 'Explaining your FarmAID diagnosis'],
+       cantH: "What it won't do", cantP: "Anything outside crops and farming, live prices or weather, exact pesticide doses (follow the label, or ask your KVK), or livestock and human health.",
+       privH: 'Your privacy', privP: "Questions are sent to Google's Gemini to write the answer. Don't type your name, phone number or other personal details.",
+       ctx: (c, k, p) => `Using your diagnosis: ${c}, ${k} (${p})`, askAbout: (c, k) => `My ${c.toLowerCase()} leaf was diagnosed as ${k}. What should I do now?`, healthy: 'healthy',
+       listen: 'Listen', stop: 'Stop', copy: 'Copy', err: 'Could not reach the assistant. Check your connection and try again.', listening: 'Listening… speak now', nomic: 'Voice input is not available in this browser.'},
+  hi: {title: 'फसल सहायक', ph: 'अपनी फसल के बारे में पूछें…', hello: 'नमस्ते! अपनी फसल के बारे में कुछ भी पूछें: रोग, कीट, खाद, पानी, बीज, कटाई या बिक्री। ऊपर पत्ती की जाँच करें, मैं उसका मतलब समझा सकता हूँ।',
+       chips: ['गेहूं में पीला रतुआ कैसे रोकें?', 'कीटनाशक सुरक्षित तरीके से कैसे छिड़कें?', 'मिट्टी की जाँच कहाँ करवाएं?'],
+       canH: 'यह किसमें मदद करता है', canL: ['फसल रोग, कीट और खरपतवार', 'खाद, मिट्टी, पानी और बीज', 'बुवाई, कटाई और भंडारण', 'किसान योजनाएँ, बीमा और बिक्री', 'आपकी FarmAID जाँच का मतलब'],
+       cantH: 'यह क्या नहीं करता', cantP: 'फसल और खेती के बाहर के सवाल, आज का भाव या मौसम, कीटनाशक की सटीक मात्रा (लेबल देखें या KVK से पूछें), पशुपालन या इंसानों की सेहत।',
+       privH: 'आपकी निजता', privP: 'जवाब लिखने के लिए सवाल Google Gemini को भेजे जाते हैं। अपना नाम, फ़ोन नंबर या निजी जानकारी न लिखें।',
+       ctx: (c, k, p) => `आपकी जाँच का उपयोग: ${c}, ${k} (${p})`, askAbout: (c, k) => `मेरी ${c} की पत्ती में ${k} पाया गया। अब मुझे क्या करना चाहिए?`, healthy: 'स्वस्थ',
+       listen: 'सुनें', stop: 'रोकें', copy: 'कॉपी', err: 'सहायक तक नहीं पहुँच सके। इंटरनेट जाँचें और फिर कोशिश करें।', listening: 'सुन रहा हूँ… बोलिए', nomic: 'इस ब्राउज़र में आवाज़ से पूछना उपलब्ध नहीं है।'}
+};
+const msgs = $('msgs'), q = $('q'), sendBtn = $('send'), mic = $('mic');
+
+function md(t) {   /* safe mini-markdown: escape first, then **bold** and bullet lines */
+  const lines = esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/\n+/);
+  let out = '', list = false;
+  for (const l of lines) {
+    const m = l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
+    if (m) { if (!list) { out += '<ul>'; list = true; } out += `<li>${m[1]}</li>`; }
+    else { if (list) { out += '</ul>'; list = false; } if (l.trim()) out += `<p>${l}</p>`; }
+  }
+  return out + (list ? '</ul>' : '');
+}
+function bubble(who, text, cls = '') {
+  const d = document.createElement('div'); d.className = `msg ${who} ${cls}`;
+  if (who === 'me') d.textContent = text;
+  else {
+    d.innerHTML = md(text);
+    const tl = document.createElement('div'); tl.className = 'tools';
+    if ('speechSynthesis' in window) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = UI[lang].listen;
+      b.onclick = () => { if (speechSynthesis.speaking) { speechSynthesis.cancel(); b.textContent = UI[lang].listen; return; }
+        const u = new SpeechSynthesisUtterance(text.replace(/\*\*/g, '')); u.lang = /[\u0900-\u097F]/.test(text) ? 'hi-IN' : 'en-IN';
+        u.onend = () => b.textContent = UI[lang].listen; b.textContent = UI[lang].stop; speechSynthesis.speak(u); };
+      tl.appendChild(b);
+    }
+    if (navigator.clipboard) { const c = document.createElement('button'); c.type = 'button'; c.textContent = UI[lang].copy; c.onclick = () => navigator.clipboard.writeText(text); tl.appendChild(c); }
+    d.appendChild(tl);
+  }
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
+}
+function chips() { $('chips').innerHTML = UI[lang].chips.map(c => `<button type="button">${esc(c)}</button>`).join(''); }
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) send(b.textContent); });
+function showCtx() {
+  const c = $('ctx'); if (!lastDiagnosis) { c.classList.remove('on'); return; }
+  const t = lastDiagnosis.top[0]; c.textContent = UI[lang].ctx(t.crop, t.condition, pct(t.probability)); c.classList.add('on');
+}
+function setLang(l) {
+  lang = l; document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  const T = UI[l]; q.placeholder = T.ph;
+  document.querySelectorAll('[data-t]').forEach(el => { const v = T[el.dataset.t]; if (Array.isArray(v)) el.innerHTML = v.map(x => `<li>${esc(x)}</li>`).join(''); else el.textContent = v; });
+  chips(); showCtx(); if (rec) rec.lang = l === 'hi' ? 'hi-IN' : 'en-IN';
+}
+document.querySelector('.langs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.lang); });
+
+async function send(text) {
+  text = (text || '').trim(); if (!text || busy) return;
+  busy = true; sendBtn.disabled = true; q.value = ''; autosize();
+  bubble('me', text); $('chips').hidden = true;
+  const typing = document.createElement('div'); typing.className = 'msg bot typing'; typing.innerHTML = '<span></span><span></span><span></span>'; msgs.appendChild(typing); msgs.scrollTop = msgs.scrollHeight;
+  const j = await call('/api/chat', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({message: text, lang, history: chatHistory.slice(-6), diagnosis: lastDiagnosis})}, 60000);
+  typing.remove();
+  const reply = j.reply || (j.status === 'rejected' ? j.reason : UI[lang].err);
+  bubble('bot', reply, j.status === 'refused' ? 'refused' : '');
+  if (j.status === "ok") chatHistory.push({role: 'user', text}, {role: 'model', text: j.reply});
+  busy = false; sendBtn.disabled = !q.value.trim();
+}
+$('composer').addEventListener('submit', e => { e.preventDefault(); send(q.value); });
+function autosize() { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 130) + 'px'; sendBtn.disabled = busy || !q.value.trim(); }
+q.addEventListener('input', autosize);
+q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(q.value); } });
+
+/* voice input: the browser's own speech recognition (Chrome, Edge, Android; Safari partly) */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+if (SR) {
+  rec = new SR(); rec.interimResults = true; rec.continuous = false; rec.lang = 'en-IN'; mic.hidden = false;
+  rec.onresult = e => { q.value = [...e.results].map(r => r[0].transcript).join(' '); autosize(); };
+  rec.onend = () => { mic.classList.remove('on'); q.placeholder = UI[lang].ph; if (q.value.trim()) send(q.value); };
+  rec.onerror = () => { mic.classList.remove('on'); q.placeholder = UI[lang].ph; };
+  mic.addEventListener('click', () => { if (mic.classList.contains('on')) { rec.stop(); return; }
+    q.value = ''; q.placeholder = UI[lang].listening; mic.classList.add('on'); try { rec.start(); } catch (_) { mic.classList.remove('on'); } });
+}
+setLang('en'); bubble('bot', UI.en.hello);
 </script>
 </body>
 </html>
