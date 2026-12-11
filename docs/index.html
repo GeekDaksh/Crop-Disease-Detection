@@ -97,6 +97,8 @@ section{padding:110px 0}
 .drop .scan{display:none}
 .again{position:absolute;right:14px;bottom:14px;z-index:3;display:none;background:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 14px/1 var(--body);cursor:pointer}
 .drop.has .again{display:block}
+.scope{margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--spray);background:#EEF3FC;border-radius:8px;font-size:15px;max-width:34em}
+.hero .scope{background:rgba(255,255,255,.14);border-left-color:var(--blight);color:#fff;margin-bottom:22px}
 .pick{border:0;margin:0 0 14px;padding:0}
 .pick legend{font:700 17px/1.2 var(--display);margin-bottom:10px;padding:0}
 .pick .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -269,6 +271,7 @@ footer{background:var(--spray);color:#fff;padding:70px 0 40px}
     <div class="herogrid">
       <div>
         <p class="lede">Photograph a crop leaf. Find out what is wrong with it, and what to do next.</p>
+        <p class="scope"><b>Only for the 6 crops it was trained on:</b> corn, cotton, potato, rice, sugarcane and wheat. It cannot diagnose any other crop.</p>
         <a class="cta" href="#diagnose">Diagnose a leaf</a>
         <dl class="specs">
           <div><dt>crops</dt><dd>6</dd></div>
@@ -296,6 +299,7 @@ footer{background:var(--spray);color:#fff;padding:70px 0 40px}
       <div>
         <fieldset class="pick" id="pick">
           <legend>1 · Which crop is this leaf from?</legend>
+          <p class="scope" style="margin:0 0 12px">FarmAID works only for these 6 trained crops. For any other crop (banana, tomato, mango…) pick <b>Other crop</b>: it won't guess.</p>
           <div class="opts">
             <input type="radio" name="crop" id="c-corn" value="corn"><label for="c-corn">Corn</label>
             <input type="radio" name="crop" id="c-cotton" value="cotton"><label for="c-cotton">Cotton</label>
